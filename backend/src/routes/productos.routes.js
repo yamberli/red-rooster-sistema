@@ -1,7 +1,12 @@
 const express = require('express');
 const router = express.Router();
-router.get('/',     (req, res) => res.json({ message: 'GET productos - próximamente' }));
-router.post('/',    (req, res) => res.json({ message: 'POST producto - próximamente' }));
-router.put('/:id',  (req, res) => res.json({ message: `PUT producto ${req.params.id} - próximamente` }));
-router.delete('/:id',(req, res) => res.json({ message: `DELETE producto ${req.params.id} - próximamente` }));
+const productosController = require('../controllers/productos.controller');
+
+// Enlazamos cada ruta con su función del controlador
+router.get('/', productosController.getProductos);
+router.get('/:id', productosController.getProductoById);
+router.post('/', productosController.createProducto);
+router.put('/:id', productosController.updateProducto);
+router.delete('/:id', productosController.deleteProducto);
+
 module.exports = router;

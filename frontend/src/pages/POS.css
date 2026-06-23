@@ -1,0 +1,29 @@
+.pos-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.products-section {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+.section-title {
+  font-size: 28px;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+
+.loading-text {
+  font-size: 18px;
+  color: var(--color-text-light);
+  font-style: italic;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
